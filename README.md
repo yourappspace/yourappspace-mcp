@@ -2,6 +2,7 @@
 
 **Give AI coding agents (Claude Code, Cursor, OpenAI Codex CLI, JetBrains AI Assistant) a structured backend with a built-in Visual Schema Designer, Data Grid UI, auto-generated REST APIs, and Row/Field-Level Security (RLS & FLS).**
 
+[![npm version](https://img.shields.io/npm/v/@yourappspace/mcp-server)](https://www.npmjs.com/package/@yourappspace/mcp-server)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-core.yourappspace.com-ff3b30)](https://core.yourappspace.com)
 [![Documentation](https://img.shields.io/badge/Docs-yourappspace.com%2Fdocs-blue)](https://yourappspace.com/docs.html)
 [![Video Tutorial](https://img.shields.io/badge/YouTube-Tutorial-red)](https://youtu.be/1x-sCBesZVo)
@@ -20,6 +21,8 @@ Most database MCP servers give an LLM raw SQL access to a database—risking des
 - **Safe by Design (RLS & FLS):** Agents operate through the platform's Entity API governed by **Row-Level Security** and **Field-Level Security** instead of raw SQL—no accidental `DROP TABLE` or unauthorized field reads.
 - **Instant REST APIs:** Every table modeled by your agent automatically exposes documented REST endpoints.
 - **Zero Vendor Lock-in:** Run on YourAppSpace Cloud (`https://core.yourappspace.com`) or deploy on-premise via Docker.
+
+![YourAppSpace Visual Data Model Designer and live schema created via MCP](./assets/blog/devto_article_01/03_visual_data_model_designer.png)
 
 > **Hosted Remote MCP (Zero-Install) — Coming Soon:**
 > In the next release of YourAppSpace Core, you will be able to connect directly to a **Hosted Remote MCP endpoint (Streamable HTTP)** straight from your workspace URL—requiring **zero local installation, no Node.js, and no local processes**.
@@ -40,7 +43,13 @@ Most database MCP servers give an LLM raw SQL access to a database—risking des
 
 ## Quick Start (`npx` — Recommended)
 
-You can run the MCP server directly via `npx` without cloning the repository:
+**1-line install for Claude Code:**
+
+```bash
+claude mcp add dev-entity -e MCP_ENTITY_API_KEY=<api-key> -- npx -y @yourappspace/mcp-server
+```
+
+Or configure the MCP server directly via `npx` in JSON without cloning the repository:
 
 ```json
 {
@@ -263,6 +272,15 @@ When you see an error indicating that the **record count** or **request limit** 
 2. Enter your email address and complete registration by **confirming your email** via the link sent to your inbox.
 
 Once your email is confirmed, your workspace is saved permanently with higher free-tier limits (or you can upgrade to a paid plan as your project grows).
+
+---
+
+## Inspect & Test Online (Glama)
+
+Before installing anything locally, you can inspect the server's 9 tools, review its quality score, and test requests interactively in your browser:
+
+- **Glama Server Listing:** [glama.ai/mcp/servers/yourappspace/yourappspace-mcp](https://glama.ai/mcp/servers/yourappspace/yourappspace-mcp)
+- **Online Tool Testing:** [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
