@@ -10,6 +10,9 @@ const BASE_URL = process.env.MCP_ENTITY_BASE_URL || "https://core.yourappspace.c
 const API_KEY = process.env.MCP_ENTITY_API_KEY?.trim();
 const USER = process.env.MCP_ENTITY_USER || "";
 const PASSWORD = process.env.MCP_ENTITY_PASSWORD || "";
+const parsedTimeout = Number.parseInt(process.env.MCP_ENTITY_TIMEOUT_MS || "", 10);
+const REQUEST_TIMEOUT_MS =
+  Number.isFinite(parsedTimeout) && parsedTimeout > 0 ? parsedTimeout : 30000;
 
 const ENTITY_PATH = "/json/v2/mcp/entities";
 const LOGIN_PATH = "/json/login";
@@ -30,7 +33,9 @@ let cachedToken = null;
 
 function buildUrl(pathname, queryParams) {
   const url = new URL(BASE_URL);
-  url.pathname = pathname;
+  const basePath = url.pathname.replace(/\/+$/, "");
+  const relPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  url.pathname = `${basePath}${relPath}`;
   if (queryParams) {
     Object.entries(queryParams).forEach(([key, value]) => {
       if (value === undefined || value === null) {
@@ -89,6 +94,7 @@ async function login() {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ user: USER, password: PASSWORD }),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
   const text = await response.text();
@@ -130,9 +136,17 @@ async function requestWithAuth(method, pathname, body, queryParams) {
         "X-Auth": token,
       },
       body: body == null ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
     const text = await response.text();
+    if (!API_KEY && (response.status === 401 || response.status === 403)) {
+      cachedToken = null;
+      if (attempt < maxAttempts) {
+        continue;
+      }
+    }
+
     let data = null;
     try {
       data = parseJsonResponse(text);
@@ -144,14 +158,10 @@ async function requestWithAuth(method, pathname, body, queryParams) {
           continue;
         }
       }
-      throw error;
-    }
-
-    if (!API_KEY && (response.status === 401 || response.status === 403)) {
-      cachedToken = null;
-      if (attempt < maxAttempts) {
-        continue;
+      if (!response.ok) {
+        throw new Error(`Request failed (${response.status}): ${text.slice(0, 200)}`);
       }
+      throw error;
     }
 
     if (!response.ok) {
