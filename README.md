@@ -9,6 +9,8 @@
 [![yourappspace/yourappspace-mcp MCP server](https://glama.ai/mcp/servers/yourappspace/yourappspace-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yourappspace/yourappspace-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yourappspace-yourappspace-mcp-3c948726/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yourappspace-yourappspace-mcp-3c948726)
+
 ---
 
 ## Why YourAppSpace MCP?
